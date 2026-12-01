@@ -1,0 +1,18 @@
+filebeat.inputs:
+  - type: filestream
+    id: coollib-ecs
+    enabled: true
+    paths:
+      - /var/log/coollib/coolleaf.json
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+          overwrite_keys: true
+
+output.elasticsearch:
+  hosts: ["http://coollib-elasticsearch:9200"]
+  index: "coolleaf-ecs-%{+yyyy.MM.dd}"
+
+setup.ilm.enabled: false
+setup.template.enabled: false

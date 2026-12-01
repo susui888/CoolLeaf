@@ -18,7 +18,7 @@ cd ..
 #ssh $SERVER_USER@$SERVER_IP "powershell -Command \"if (!(Test-Path '$REMOTE_DIR')) { New-Item -ItemType Directory -Path '$REMOTE_DIR' }\""
 
 echo "Transfer files to the server..."
-scp "$JAR_PATH" "docker/.env" "docker/Dockerfile" "docker/docker-compose.omen.yml" "docker/nginx.conf" $SERVER_USER@$SERVER_IP:"$REMOTE_DIR/"
+scp "$JAR_PATH" "docker/.env" "docker/Dockerfile" "docker/docker-compose.omen.yml" "docker/nginx.conf" "docker/elk/filebeat.yml" $SERVER_USER@$SERVER_IP:"$REMOTE_DIR/"
 
 if [ $? -ne 0 ]; then
     echo "Transfer failed! Please check if the local files exist."

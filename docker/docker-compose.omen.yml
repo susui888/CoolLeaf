@@ -19,6 +19,8 @@ services:
       - default
       - share_default
     restart: always
+    volumes:
+      - C:/Share/logs:/app/logs
 
   nginx:
     image: nginx:stable-alpine-perl
@@ -54,7 +56,59 @@ services:
       - "--web.enable-lifecycle"
     restart: unless-stopped
 
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # 允许 iframe 嵌入（对应 grafana.ini [security] allow_embedding）
+      - GF_SECURITY_ALLOW_EMBEDDING=true
+      - GF_SECURITY_COOKIE_SAMESITE=lax
+      # 域名与外部访问地址（若通过 HTTPS 域名访问，建议按需开启）
+      - GF_SERVER_DOMAIN=grafana.ryansu.uk
+      - GF_SERVER_ROOT_URL=https://grafana.ryansu.uk/
+      # 如需网页访客免登录查看只读面板，可将 GF_AUTH_ANONYMOUS_ENABLED 设为 true
+      - GF_AUTH_ANONYMOUS_ENABLED=false
+      - GF_AUTH_ANONYMOUS_ORG_NAME=Main Org.
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+
+  elasticsearch:
+    image: elasticsearch:9.5.7
+    container_name: coollib-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "9200:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    networks:
+      - elk
+    restart: unless-stopped
+
+  filebeat:
+    image: elastic/filebeat:9.5.7
+    container_name: coollib-filebeat
+    user: root
+    command: [ "-e", "--strict.perms=false" ]
+    volumes:
+      - ./filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - ../logs:/var/log/coollib:ro
+      - filebeat-data:/usr/share/filebeat/data
+    networks:
+      - elk
+    restart: unless-stopped
+
 networks:
   share_default:
     name: share_default
     external: true
+  elk:
+    driver: bridge
+
+volumes:
+  es-data:
+  filebeat-data:

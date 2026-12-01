@@ -1,0 +1,45 @@
+services:
+  elasticsearch:
+    image: elasticsearch:9.5.7
+    container_name: coollib-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "9200:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    networks:
+      - elk
+
+  kibana:
+    image: kibana:9.5.7
+    container_name: coollib-kibana
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://192.168.0.111:9200"]'
+    ports:
+      - "5601:5601"
+    networks:
+      - elk
+
+  filebeat:
+    image: elastic/filebeat:9.5.7
+    container_name: coollib-filebeat
+    user: root
+    command: ["-e", "--strict.perms=false"]
+    volumes:
+      - ./filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - ../logs:/var/log/coollib:ro
+      - filebeat-data:/usr/share/filebeat/data
+    networks:
+      - elk
+    restart: unless-stopped
+
+volumes:
+  es-data:
+  filebeat-data:
+
+networks:
+  elk:
+    driver: bridge
