@@ -1,6 +1,7 @@
 package org.coollib.leaf.config
 
 import jakarta.servlet.http.HttpServletResponse
+import org.coollib.leaf.logging.UserMdcFilter
 import org.coollib.leaf.service.UserService
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -45,7 +46,7 @@ class SecurityConfig {
     @Bean
     fun securityFilterChain(
         http: HttpSecurity,
-        jwtAuthenticationFilter: JwtAuthenticationFilter
+        jwtAuthenticationFilter: JwtAuthenticationFilter, userMdcFilter: UserMdcFilter
     ): SecurityFilterChain {
         return http
             // 1. Disable CSRF as we are using JWT (Stateless)
@@ -77,6 +78,8 @@ class SecurityConfig {
 
             // 5. Add JWT Filter before the standard Username/Password filter
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter::class.java)
+
+            .addFilterAfter(userMdcFilter, JwtAuthenticationFilter::class.java)
 
             // 6. Handle Unauthorized exceptions
             .exceptionHandling { ex ->
