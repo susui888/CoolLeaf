@@ -5,8 +5,8 @@
     "name": "ad9jnj9",
     "namespace": "default",
     "uid": "672cb99c-11f2-4370-aa43-d39c0c0f9a5b",
-    "resourceVersion": "1796117697884014",
-    "generation": 31,
+    "resourceVersion": "1796194462457017",
+    "generation": 55,
     "creationTimestamp": "2026-12-01T01:33:38Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "1877805860372480"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-01T09:34:57Z"
+      "grafana.app/updatedTimestamp": "2026-12-02T06:54:22Z"
     }
   },
   "spec": {
@@ -100,7 +100,7 @@
               "options": {
                 "allowDownload": true,
                 "dedupStrategy": "none",
-                "detailsMode": "inline",
+                "detailsMode": "sidebar",
                 "displayedFields": [
                   "log.level",
                   "service.name",
@@ -168,7 +168,7 @@
                             "field": "@timestamp",
                             "id": "2",
                             "settings": {
-                              "interval": "20m"
+                              "interval": "1h"
                             },
                             "type": "date_histogram"
                           }
@@ -198,21 +198,30 @@
           },
           "vizConfig": {
             "kind": "VizConfig",
-            "group": "timeseries",
+            "group": "barchart",
             "version": "13.3.2",
             "spec": {
               "options": {
+                "barRadius": 0,
+                "barWidth": 0.97,
+                "fullHighlight": false,
+                "groupWidth": 0.7,
                 "legend": {
                   "calcs": [],
                   "displayMode": "list",
                   "placement": "bottom",
                   "showLegend": true
                 },
+                "orientation": "auto",
+                "showValue": "auto",
+                "stacking": "none",
                 "tooltip": {
                   "hideZeros": false,
                   "mode": "single",
                   "sort": "none"
-                }
+                },
+                "xTickLabelRotation": 0,
+                "xTickLabelSpacing": 100
               },
               "fieldConfig": {
                 "defaults": {
@@ -230,7 +239,8 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic"
+                    "mode": "palette-classic",
+                    "fixedColor": "#808080"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -238,29 +248,16 @@
                     "axisColorMode": "text",
                     "axisLabel": "",
                     "axisPlacement": "auto",
-                    "barAlignment": 0,
-                    "barWidthFactor": 0.6,
-                    "drawStyle": "line",
-                    "fillOpacity": 27,
-                    "gradientMode": "opacity",
+                    "fillOpacity": 80,
+                    "gradientMode": "none",
                     "hideFrom": {
                       "legend": false,
                       "tooltip": false,
                       "viz": false
                     },
-                    "insertNulls": false,
-                    "lineInterpolation": "smooth",
-                    "lineWidth": 2,
-                    "pointSize": 5,
+                    "lineWidth": 1,
                     "scaleDistribution": {
                       "type": "linear"
-                    },
-                    "showPoints": "auto",
-                    "showValues": false,
-                    "spanNulls": false,
-                    "stacking": {
-                      "group": "A",
-                      "mode": "normal"
                     },
                     "thresholdsStyle": {
                       "mode": "off"
@@ -269,25 +266,21 @@
                 },
                 "overrides": [
                   {
-                    "__systemRef": "hideSeriesFrom",
                     "matcher": {
-                      "id": "byNames",
-                      "options": {
-                        "mode": "exclude",
-                        "names": [
-                          "INFO"
-                        ],
-                        "prefix": "All except:",
-                        "readOnly": true
-                      }
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "DEBUG"
                     },
                     "properties": [
                       {
-                        "id": "custom.hideFrom",
+                        "id": "custom.axisColorMode",
+                        "value": "series"
+                      },
+                      {
+                        "id": "color",
                         "value": {
-                          "legend": false,
-                          "tooltip": true,
-                          "viz": true
+                          "fixedColor": "#8b4513",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -326,12 +319,13 @@
                             "field": "@timestamp",
                             "id": "2",
                             "settings": {
-                              "interval": "1y"
+                              "interval": "1d"
                             },
                             "type": "date_histogram"
                           }
                         ],
                         "editorType": "builder",
+                        "includeRuntimeFields": false,
                         "metrics": [
                           {
                             "id": "1",
@@ -371,7 +365,7 @@
                   "fields": "",
                   "values": false
                 },
-                "showPercentChange": false,
+                "showPercentChange": true,
                 "textMode": "auto",
                 "wideLayout": true
               },
@@ -429,7 +423,7 @@
                             "field": "@timestamp",
                             "id": "2",
                             "settings": {
-                              "interval": "1M"
+                              "interval": "1d"
                             },
                             "type": "date_histogram"
                           }
@@ -468,7 +462,7 @@
                             "field": "@timestamp",
                             "id": "2",
                             "settings": {
-                              "interval": "1M"
+                              "interval": "1d"
                             },
                             "type": "date_histogram"
                           }
@@ -569,7 +563,7 @@
         "kind": "Panel",
         "spec": {
           "id": 6,
-          "title": "New panel",
+          "title": "P95 Latency",
           "description": "",
           "links": [],
           "data": {
@@ -583,7 +577,15 @@
                       "kind": "DataQuery",
                       "group": "",
                       "version": "v0",
-                      "spec": {}
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "1000 *\nhistogram_quantile(\n  0.95,\n  sum by (le) (\n    rate(http_server_requests_seconds_bucket{\n      job=\"CoolLeaf\"\n    }[$__rate_interval])\n  )\n)",
+                        "instant": true,
+                        "interval": "20m",
+                        "legendFormat": "__auto",
+                        "range": false
+                      }
                     },
                     "refId": "A",
                     "hidden": false
@@ -596,12 +598,49 @@
           },
           "vizConfig": {
             "kind": "VizConfig",
-            "group": "__unconfigured-panel",
+            "group": "stat",
             "version": "13.3.2",
             "spec": {
-              "options": {},
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "inverted",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": true,
+                "text": {},
+                "textMode": "auto",
+                "wideLayout": true
+              },
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ms",
+                  "decimals": 0,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
+                  }
+                },
                 "overrides": []
               }
             }
@@ -674,6 +713,229 @@
                 "defaults": {
                   "color": {
                     "mode": "palette-classic",
+                    "fixedColor": "#8b4513"
+                  },
+                  "custom": {
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-8": {
+        "kind": "Panel",
+        "spec": {
+          "id": 8,
+          "title": "Active Traces",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "elasticsearch",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "bg5wylrydp2wwd"
+                      },
+                      "spec": {
+                        "alias": "",
+                        "bucketAggs": [
+                          {
+                            "field": "@timestamp",
+                            "id": "2",
+                            "settings": {
+                              "interval": "1d",
+                              "min_doc_count": "0",
+                              "timeZone": "utc",
+                              "trimEdges": "0"
+                            },
+                            "type": "date_histogram"
+                          }
+                        ],
+                        "editorType": "builder",
+                        "metrics": [
+                          {
+                            "field": "trace_id.keyword",
+                            "id": "1",
+                            "settings": {},
+                            "type": "cardinality"
+                          }
+                        ],
+                        "preserveQuery": false,
+                        "query": "trace_id:*",
+                        "queryType": "lucene",
+                        "timeField": "@timestamp"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": true,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-9": {
+        "kind": "Panel",
+        "spec": {
+          "id": 9,
+          "title": "Log Level Distribution",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "elasticsearch",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "bg5wylrydp2wwd"
+                      },
+                      "spec": {
+                        "alias": "",
+                        "bucketAggs": [
+                          {
+                            "field": "log.level.keyword",
+                            "id": "2",
+                            "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
+                              "orderBy": "_term",
+                              "size": "10"
+                            },
+                            "type": "terms"
+                          },
+                          {
+                            "field": "@timestamp",
+                            "id": "3",
+                            "settings": {
+                              "interval": "1d",
+                              "min_doc_count": "0",
+                              "timeZone": "utc",
+                              "trimEdges": "0"
+                            },
+                            "type": "date_histogram"
+                          }
+                        ],
+                        "editorType": "builder",
+                        "metrics": [
+                          {
+                            "id": "1",
+                            "type": "count"
+                          }
+                        ],
+                        "preserveQuery": false,
+                        "query": "",
+                        "queryType": "lucene",
+                        "timeField": "@timestamp"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "piechart",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "legend": {
+                  "displayMode": "list",
+                  "placement": "right",
+                  "showLegend": true
+                },
+                "pieType": "donut",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "sort": "desc",
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "palette-classic",
                     "fixedColor": "#73BF69"
                   },
                   "custom": {
@@ -730,6 +992,15 @@
                       "spec": {
                         "element": {
                           "kind": "ElementReference",
+                          "name": "panel-8"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "AutoGridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
                           "name": "panel-6"
                         }
                       }
@@ -748,7 +1019,7 @@
               "layout": {
                 "kind": "AutoGridLayout",
                 "spec": {
-                  "maxColumnCount": 2,
+                  "maxColumnCount": 3,
                   "columnWidthMode": "standard",
                   "rowHeightMode": "standard",
                   "items": [
@@ -758,6 +1029,15 @@
                         "element": {
                           "kind": "ElementReference",
                           "name": "panel-2"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "AutoGridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-9"
                         }
                       }
                     },
@@ -813,7 +1093,7 @@
       "timezone": "browser",
       "from": "now-24h",
       "to": "now",
-      "autoRefresh": "",
+      "autoRefresh": "auto",
       "autoRefreshIntervals": [
         "5s",
         "10s",
