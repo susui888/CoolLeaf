@@ -5,8 +5,8 @@
     "name": "ad9jnj9",
     "namespace": "default",
     "uid": "672cb99c-11f2-4370-aa43-d39c0c0f9a5b",
-    "resourceVersion": "1796194462457017",
-    "generation": 55,
+    "resourceVersion": "1796270980088009",
+    "generation": 91,
     "creationTimestamp": "2026-12-01T01:33:38Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "1877805860372480"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-02T06:54:22Z"
+      "grafana.app/updatedTimestamp": "2026-12-03T04:09:40Z"
     }
   },
   "spec": {
@@ -129,6 +129,445 @@
           }
         }
       },
+      "panel-10": {
+        "kind": "Panel",
+        "spec": {
+          "id": 10,
+          "title": "👥 Unique Users",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "elasticsearch",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "bg5wylrydp2wwd"
+                      },
+                      "spec": {
+                        "alias": "",
+                        "bucketAggs": [
+                          {
+                            "field": "@timestamp",
+                            "id": "2",
+                            "settings": {
+                              "interval": "1d"
+                            },
+                            "type": "date_histogram"
+                          }
+                        ],
+                        "editorType": "builder",
+                        "metrics": [
+                          {
+                            "field": "user.name.keyword",
+                            "id": "1",
+                            "type": "cardinality"
+                          }
+                        ],
+                        "preserveQuery": false,
+                        "query": "",
+                        "queryType": "lucene",
+                        "timeField": "@timestamp"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": true
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "__expr__",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "__expr__"
+                      },
+                      "spec": {
+                        "expression": "$A + 10",
+                        "type": "math"
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": true,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic",
+                    "fixedColor": "#8b4513"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-11": {
+        "kind": "Panel",
+        "spec": {
+          "id": 11,
+          "title": "📥 Logs Rate",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "elasticsearch",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "bg5wylrydp2wwd"
+                      },
+                      "spec": {
+                        "alias": "",
+                        "bucketAggs": [
+                          {
+                            "field": "@timestamp",
+                            "id": "2",
+                            "settings": {
+                              "interval": "1m"
+                            },
+                            "type": "date_histogram"
+                          }
+                        ],
+                        "editorType": "builder",
+                        "metrics": [
+                          {
+                            "id": "1",
+                            "type": "count"
+                          }
+                        ],
+                        "preserveQuery": false,
+                        "query": "",
+                        "queryType": "lucene",
+                        "timeField": "@timestamp"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "mean"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "opm",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic",
+                    "fixedColor": "#ad46ff"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-12": {
+        "kind": "Panel",
+        "spec": {
+          "id": 12,
+          "title": "Response Time Percentile",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "histogram_quantile(0.50, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000",
+                        "interval": "15m",
+                        "legendFormat": "P50",
+                        "range": true
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000",
+                        "instant": false,
+                        "interval": "15m",
+                        "legendFormat": "P95",
+                        "range": true
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000",
+                        "instant": false,
+                        "interval": "15m",
+                        "legendFormat": "P99",
+                        "range": true
+                      }
+                    },
+                    "refId": "C",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "timeseries",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "enableFacetedFilter": false,
+                  "placement": "right",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "ms",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": true,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 15,
+                    "gradientMode": "hue",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineWidth": 2,
+                    "pointSize": 2,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "auto",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "normal"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "P50"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "blue",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "P95"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "orange",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "P99"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "purple",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
       "panel-2": {
         "kind": "Panel",
         "spec": {
@@ -198,30 +637,21 @@
           },
           "vizConfig": {
             "kind": "VizConfig",
-            "group": "barchart",
+            "group": "timeseries",
             "version": "13.3.2",
             "spec": {
               "options": {
-                "barRadius": 0,
-                "barWidth": 0.97,
-                "fullHighlight": false,
-                "groupWidth": 0.7,
                 "legend": {
                   "calcs": [],
                   "displayMode": "list",
-                  "placement": "bottom",
+                  "placement": "right",
                   "showLegend": true
                 },
-                "orientation": "auto",
-                "showValue": "auto",
-                "stacking": "none",
                 "tooltip": {
                   "hideZeros": false,
                   "mode": "single",
                   "sort": "none"
-                },
-                "xTickLabelRotation": 0,
-                "xTickLabelSpacing": 100
+                }
               },
               "fieldConfig": {
                 "defaults": {
@@ -239,53 +669,47 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic",
-                    "fixedColor": "#808080"
+                    "mode": "palette-classic"
                   },
                   "custom": {
-                    "axisBorderShow": false,
+                    "axisBorderShow": true,
                     "axisCenteredZero": false,
                     "axisColorMode": "text",
                     "axisLabel": "",
                     "axisPlacement": "auto",
-                    "fillOpacity": 80,
-                    "gradientMode": "none",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 25,
+                    "gradientMode": "opacity",
                     "hideFrom": {
                       "legend": false,
                       "tooltip": false,
                       "viz": false
                     },
-                    "lineWidth": 1,
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineStyle": {
+                      "fill": "solid"
+                    },
+                    "lineWidth": 2,
+                    "pointSize": 5,
                     "scaleDistribution": {
                       "type": "linear"
+                    },
+                    "showPoints": "never",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
                     },
                     "thresholdsStyle": {
                       "mode": "off"
                     }
                   }
                 },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "scope": "series",
-                      "options": "DEBUG"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.axisColorMode",
-                        "value": "series"
-                      },
-                      {
-                        "id": "color",
-                        "value": {
-                          "fixedColor": "#8b4513",
-                          "mode": "fixed"
-                        }
-                      }
-                    ]
-                  }
-                ]
+                "overrides": []
               }
             }
           }
@@ -295,7 +719,7 @@
         "kind": "Panel",
         "spec": {
           "id": 4,
-          "title": "Total Logs",
+          "title": "📜 Total Logs",
           "description": "Total count of structured ECS log events matching the selected service, environment, and time range.",
           "links": [],
           "data": {
@@ -385,7 +809,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "fixed",
+                    "mode": "palette-classic",
                     "fixedColor": "#8b4513"
                   }
                 },
@@ -399,7 +823,7 @@
         "kind": "Panel",
         "spec": {
           "id": 5,
-          "title": "Error Rate %",
+          "title": "🚨 Error Rate %",
           "description": "Percentage of ERROR-level log events relative to total structured ECS logs for the selected service, environment, and time range (calculated as ERROR count / Total count * 100)",
           "links": [],
           "data": {
@@ -549,7 +973,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "fixed",
+                    "mode": "palette-classic",
                     "fixedColor": "#8b4513"
                   }
                 },
@@ -563,7 +987,7 @@
         "kind": "Panel",
         "spec": {
           "id": 6,
-          "title": "P95 Latency",
+          "title": "⏱️ P95 Latency",
           "description": "",
           "links": [],
           "data": {
@@ -575,14 +999,17 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
-                      "group": "",
+                      "group": "prometheus",
                       "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
                       "spec": {
                         "editorMode": "code",
                         "exemplar": false,
                         "expr": "1000 *\nhistogram_quantile(\n  0.95,\n  sum by (le) (\n    rate(http_server_requests_seconds_bucket{\n      job=\"CoolLeaf\"\n    }[$__rate_interval])\n  )\n)",
                         "instant": true,
-                        "interval": "20m",
+                        "interval": "1m",
                         "legendFormat": "__auto",
                         "range": false
                       }
@@ -603,10 +1030,10 @@
             "spec": {
               "options": {
                 "colorMode": "value",
-                "graphMode": "area",
+                "graphMode": "none",
                 "justifyMode": "auto",
                 "orientation": "auto",
-                "percentChangeColorMode": "inverted",
+                "percentChangeColorMode": "standard",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -614,7 +1041,7 @@
                   "fields": "",
                   "values": false
                 },
-                "showPercentChange": true,
+                "showPercentChange": false,
                 "text": {},
                 "textMode": "auto",
                 "wideLayout": true
@@ -637,8 +1064,8 @@
                     ]
                   },
                   "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#8b4513"
+                    "mode": "thresholds",
+                    "fixedColor": "#ad46ff"
                   }
                 },
                 "overrides": []
@@ -651,7 +1078,7 @@
         "kind": "Panel",
         "spec": {
           "id": 7,
-          "title": "HTTP Status Distribution",
+          "title": "Top Endpoints",
           "description": "",
           "links": [],
           "data": {
@@ -663,14 +1090,19 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
-                      "group": "grafana-testdata-datasource",
+                      "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "dg5y3yuh21q0wb"
+                        "name": "fg5jhw5r8jqbkc"
                       },
                       "spec": {
-                        "csvContent": "status_group,count\n200 OK,4650\n201/204 Created,170\n404 Not Found,92\n401/403 Auth,43\n500 Internal Error,12\n502 Bad Gateway,6",
-                        "scenarioId": "csv_content"
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "sort_desc (topk(5, sum by (uri) (increase(http_server_requests_seconds_count{job=\"CoolLeaf\",uri=~\"/api/.*\"}[$__range]))))",
+                        "format": "time_series",
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -684,43 +1116,59 @@
           },
           "vizConfig": {
             "kind": "VizConfig",
-            "group": "piechart",
+            "group": "bargauge",
             "version": "13.3.2",
             "spec": {
               "options": {
+                "displayMode": "lcd",
                 "legend": {
+                  "calcs": [],
                   "displayMode": "list",
-                  "placement": "right",
-                  "showLegend": true,
-                  "values": []
+                  "placement": "bottom",
+                  "showLegend": false
                 },
-                "pieType": "donut",
+                "maxVizHeight": 300,
+                "minVizHeight": 16,
+                "minVizWidth": 8,
+                "namePlacement": "auto",
+                "orientation": "horizontal",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
                   ],
                   "fields": "",
-                  "values": true
+                  "values": false
                 },
-                "sort": "desc",
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "single",
-                  "sort": "none"
-                }
+                "showUnfilled": true,
+                "sizing": "auto",
+                "text": {
+                  "valueSize": 20
+                },
+                "textMode": "auto",
+                "valueMode": "text"
               },
               "fieldConfig": {
                 "defaults": {
-                  "color": {
-                    "mode": "palette-classic",
-                    "fixedColor": "#8b4513"
+                  "decimals": 0,
+                  "thresholds": {
+                    "mode": "percentage",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 60,
+                        "color": "orange"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
                   },
-                  "custom": {
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    }
+                  "color": {
+                    "mode": "continuous-GrYlRd"
                   }
                 },
                 "overrides": []
@@ -733,7 +1181,7 @@
         "kind": "Panel",
         "spec": {
           "id": 8,
-          "title": "Active Traces",
+          "title": "🧵 Active Traces",
           "description": "",
           "links": [],
           "data": {
@@ -827,123 +1275,8 @@
                     ]
                   },
                   "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#8b4513"
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-9": {
-        "kind": "Panel",
-        "spec": {
-          "id": 9,
-          "title": "Log Level Distribution",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "elasticsearch",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "bg5wylrydp2wwd"
-                      },
-                      "spec": {
-                        "alias": "",
-                        "bucketAggs": [
-                          {
-                            "field": "log.level.keyword",
-                            "id": "2",
-                            "settings": {
-                              "min_doc_count": "1",
-                              "order": "desc",
-                              "orderBy": "_term",
-                              "size": "10"
-                            },
-                            "type": "terms"
-                          },
-                          {
-                            "field": "@timestamp",
-                            "id": "3",
-                            "settings": {
-                              "interval": "1d",
-                              "min_doc_count": "0",
-                              "timeZone": "utc",
-                              "trimEdges": "0"
-                            },
-                            "type": "date_histogram"
-                          }
-                        ],
-                        "editorType": "builder",
-                        "metrics": [
-                          {
-                            "id": "1",
-                            "type": "count"
-                          }
-                        ],
-                        "preserveQuery": false,
-                        "query": "",
-                        "queryType": "lucene",
-                        "timeField": "@timestamp"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "piechart",
-            "version": "13.3.2",
-            "spec": {
-              "options": {
-                "legend": {
-                  "displayMode": "list",
-                  "placement": "right",
-                  "showLegend": true
-                },
-                "pieType": "donut",
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "sort": "desc",
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "single",
-                  "sort": "none"
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "color": {
                     "mode": "palette-classic",
-                    "fixedColor": "#73BF69"
-                  },
-                  "custom": {
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    }
+                    "fixedColor": "#8b4513"
                   }
                 },
                 "overrides": []
@@ -962,10 +1295,12 @@
             "spec": {
               "title": "Overview",
               "collapse": false,
+              "hideHeader": false,
+              "fillScreen": false,
               "layout": {
                 "kind": "AutoGridLayout",
                 "spec": {
-                  "maxColumnCount": 4,
+                  "maxColumnCount": 6,
                   "columnWidthMode": "narrow",
                   "rowHeightMode": "short",
                   "items": [
@@ -1004,6 +1339,24 @@
                           "name": "panel-6"
                         }
                       }
+                    },
+                    {
+                      "kind": "AutoGridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-10"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "AutoGridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-11"
+                        }
+                      }
                     }
                   ]
                 }
@@ -1037,7 +1390,7 @@
                       "spec": {
                         "element": {
                           "kind": "ElementReference",
-                          "name": "panel-9"
+                          "name": "panel-12"
                         }
                       }
                     },
@@ -1060,11 +1413,12 @@
             "spec": {
               "title": "Log Stream",
               "collapse": false,
+              "hideHeader": false,
               "layout": {
                 "kind": "AutoGridLayout",
                 "spec": {
                   "maxColumnCount": 1,
-                  "columnWidthMode": "wide",
+                  "columnWidthMode": "standard",
                   "rowHeightMode": "tall",
                   "fillScreen": true,
                   "items": [

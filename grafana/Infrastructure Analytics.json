@@ -5,8 +5,8 @@
     "name": "adgtbvd",
     "namespace": "default",
     "uid": "32587969-4c31-4ce7-b144-58029915f13e",
-    "resourceVersion": "1796013196695010",
-    "generation": 92,
+    "resourceVersion": "1796275410814006",
+    "generation": 97,
     "creationTimestamp": "2026-11-27T07:02:31Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "511015831498752"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-11-30T04:33:16Z"
+      "grafana.app/updatedTimestamp": "2026-12-03T05:23:30Z"
     }
   },
   "spec": {
@@ -471,7 +471,7 @@
                       "spec": {
                         "editorMode": "code",
                         "exemplar": false,
-                        "expr": "1000 *\nhistogram_quantile(\n  0.95,\n  sum by (le, method, uri) (\n    rate(http_server_requests_seconds_bucket{\n      job=\"CoolLeaf\",\n      uri=~\"/api/.*\",\n      uri!~\"/api/auth/.*\"\n    }[$__rate_interval])\n  )\n)",
+                        "expr": "1000 *\nhistogram_quantile(\n  0.95,\n  sum by (le, method, uri) (\n    rate(http_server_requests_seconds_bucket{\n      job=\"CoolLeaf\",\n      uri=~\"/api/.*\"\n    }[$__rate_interval])\n  )\n) >=0",
                         "format": "table",
                         "instant": true,
                         "interval": "1d",
@@ -480,6 +480,56 @@
                       }
                     },
                     "refId": "C",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "1000 * histogram_quantile(\n  0.90,\n  sum by (le, method, uri) (\n    rate(http_server_requests_seconds_bucket{\n      job=\"CoolLeaf\",\n      uri=~\"/api/.*\"\n    }[$__rate_interval])\n  )\n)>=0",
+                        "format": "table",
+                        "instant": true,
+                        "interval": "1d",
+                        "legendFormat": "__auto",
+                        "range": false
+                      }
+                    },
+                    "refId": "D",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "1000 * histogram_quantile(\n  0.99,\n  sum by (le, method, uri) (\n    rate(http_server_requests_seconds_bucket{\n      job=\"CoolLeaf\",\n      uri=~\"/api/.*\"\n    }[$__rate_interval])\n  )\n)>=0",
+                        "format": "table",
+                        "instant": true,
+                        "interval": "1d",
+                        "legendFormat": "__auto",
+                        "range": false
+                      }
+                    },
+                    "refId": "E",
                     "hidden": false
                   }
                 }
@@ -501,12 +551,23 @@
                         "Time": true
                       },
                       "includeByName": {},
-                      "indexByName": {},
+                      "indexByName": {
+                        "Time": 0,
+                        "Value #A": 3,
+                        "Value #B": 4,
+                        "Value #C": 6,
+                        "Value #D": 5,
+                        "Value #E": 7,
+                        "method": 1,
+                        "uri": 2
+                      },
                       "renameByName": {
                         "Time": "",
                         "Value #A": "Hits",
                         "Value #B": "Avg",
                         "Value #C": "P95",
+                        "Value #D": "P90",
+                        "Value #E": "P99",
                         "method": "Method",
                         "uri": "Uri"
                       }
@@ -530,7 +591,7 @@
                 "sortBy": [
                   {
                     "desc": false,
-                    "displayName": "P95"
+                    "displayName": "Method"
                   }
                 ],
                 "zebraStriping": false
@@ -538,6 +599,18 @@
               "fieldConfig": {
                 "defaults": {
                   "decimals": 0,
+                  "mappings": [
+                    {
+                      "type": "special",
+                      "options": {
+                        "match": "null",
+                        "result": {
+                          "text": "1",
+                          "index": 0
+                        }
+                      }
+                    }
+                  ],
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -585,6 +658,32 @@
                       "id": "byName",
                       "scope": "series",
                       "options": "P95"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "ms"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "P90"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "ms"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "P99"
                     },
                     "properties": [
                       {
@@ -1767,6 +1866,11 @@
               "key": "uri",
               "operator": "!=",
               "value": "/api/loan"
+            },
+            {
+              "key": "uri",
+              "operator": "!=",
+              "value": "/api/auth/login"
             }
           ],
           "defaultKeys": [],
