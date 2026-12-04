@@ -5,8 +5,8 @@
     "name": "ad9jnj9",
     "namespace": "default",
     "uid": "672cb99c-11f2-4370-aa43-d39c0c0f9a5b",
-    "resourceVersion": "1796270980088009",
-    "generation": 91,
+    "resourceVersion": "1796365400237989",
+    "generation": 94,
     "creationTimestamp": "2026-12-01T01:33:38Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "1877805860372480"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-03T04:09:40Z"
+      "grafana.app/updatedTimestamp": "2026-12-04T06:23:20Z"
     }
   },
   "spec": {
@@ -111,7 +111,7 @@
                 "fontSize": "small",
                 "prettifyLogMessage": true,
                 "showControls": true,
-                "showFieldSelector": false,
+                "showFieldSelector": true,
                 "showLevel": true,
                 "showLogAttributes": true,
                 "showTime": true,
@@ -242,7 +242,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic",
+                    "mode": "fixed",
                     "fixedColor": "#8b4513"
                   }
                 },
@@ -346,8 +346,8 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic",
-                    "fixedColor": "#ad46ff"
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
                   }
                 },
                 "overrides": []
@@ -556,7 +556,7 @@
                       {
                         "id": "color",
                         "value": {
-                          "fixedColor": "purple",
+                          "fixedColor": "#8b4513",
                           "mode": "fixed"
                         }
                       }
@@ -709,7 +709,24 @@
                     }
                   }
                 },
-                "overrides": []
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "DEBUG"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#8b4513",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             }
           }
@@ -809,7 +826,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic",
+                    "mode": "fixed",
                     "fixedColor": "#8b4513"
                   }
                 },
@@ -973,7 +990,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic",
+                    "mode": "fixed",
                     "fixedColor": "#8b4513"
                   }
                 },
@@ -1064,8 +1081,8 @@
                     ]
                   },
                   "color": {
-                    "mode": "thresholds",
-                    "fixedColor": "#ad46ff"
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
                   }
                 },
                 "overrides": []
@@ -1163,7 +1180,7 @@
                       },
                       {
                         "value": 80,
-                        "color": "red"
+                        "color": "#8b4513"
                       }
                     ]
                   },
@@ -1275,7 +1292,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic",
+                    "mode": "fixed",
                     "fixedColor": "#8b4513"
                   }
                 },

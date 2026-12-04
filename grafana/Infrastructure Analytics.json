@@ -5,8 +5,8 @@
     "name": "adgtbvd",
     "namespace": "default",
     "uid": "32587969-4c31-4ce7-b144-58029915f13e",
-    "resourceVersion": "1796275410814006",
-    "generation": 97,
+    "resourceVersion": "1796367867979020",
+    "generation": 107,
     "creationTimestamp": "2026-11-27T07:02:31Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "511015831498752"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-03T05:23:30Z"
+      "grafana.app/updatedTimestamp": "2026-12-04T07:04:27Z"
     }
   },
   "spec": {
@@ -619,8 +619,8 @@
                         "color": "green"
                       },
                       {
-                        "value": 80,
-                        "color": "red"
+                        "value": 300,
+                        "color": "#8b4513"
                       }
                     ]
                   },
@@ -689,6 +689,49 @@
                       {
                         "id": "unit",
                         "value": "ms"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "method"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "pill"
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#8b4513",
+                          "mode": "fixed"
+                        }
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 100
+                      },
+                      {
+                        "id": "custom.align",
+                        "value": "center"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Uri"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.width",
+                        "value": 300
                       }
                     ]
                   }
@@ -826,7 +869,7 @@
         "kind": "Panel",
         "spec": {
           "id": 3,
-          "title": "Heap",
+          "title": "JVM Memory Usage",
           "description": "",
           "links": [],
           "data": {
@@ -845,9 +888,12 @@
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(jvm_memory_used_bytes{job=\"CoolLeaf\", area=\"heap\"}) by (instance) / 1024 / 1024",
+                        "exemplar": false,
+                        "expr": "sum(jvm_memory_used_bytes{job=\"CoolLeaf\"}) by (instance) / 1024 / 1024",
+                        "instant": true,
+                        "interval": "",
                         "legendFormat": "__auto",
-                        "range": true
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -866,10 +912,10 @@
             "spec": {
               "options": {
                 "barShape": "flat",
-                "barWidthFactor": 0.54,
+                "barWidthFactor": 0.76,
                 "effects": {
                   "barGlow": false,
-                  "centerGlow": false,
+                  "centerGlow": true,
                   "gradient": false
                 },
                 "endpointMarker": "point",
@@ -883,7 +929,7 @@
                   "fields": "",
                   "values": false
                 },
-                "segmentCount": 63,
+                "segmentCount": 59,
                 "segmentSpacing": 0.3,
                 "shape": "gauge",
                 "showThresholdLabels": false,
@@ -894,20 +940,17 @@
               },
               "fieldConfig": {
                 "defaults": {
+                  "unit": "mbytes",
                   "thresholds": {
-                    "mode": "percentage",
+                    "mode": "absolute",
                     "steps": [
                       {
                         "value": 0,
-                        "color": "green"
+                        "color": "#8b4513"
                       },
                       {
-                        "value": 60,
+                        "value": 300,
                         "color": "#EAB839"
-                      },
-                      {
-                        "value": 80,
-                        "color": "red"
                       }
                     ]
                   },
@@ -1545,7 +1588,7 @@
                   },
                   "color": {
                     "mode": "fixed",
-                    "fixedColor": "blue"
+                    "fixedColor": "#8b4513"
                   }
                 },
                 "overrides": [
