@@ -1,0 +1,75 @@
+### Send POST request with json body to login
+POST https://coollib.ryansu.uk/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{user}}",
+  "password": "123456"
+}
+
+> {%
+    const token = response.body.token || response.body.accessToken || response.body.data?.token;
+    if (token) {
+        client.global.set("auth_token", token);
+        client.log("Saved auth_token to client.global");
+    } else {
+        client.log("Token not found in response body: " + JSON.stringify(response.body));
+    }
+%}
+
+### Create new review
+POST https://coollib.ryansu.uk/api/reviews
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "bookId": 996,
+  "userId": "9",
+  "rating": 5,
+  "content": "OK, Try again",
+  "imageUrls": []
+}
+
+### Create new borrow
+POST https://coollib.ryansu.uk/api/cart/borrow
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+[
+  {
+    "bookId": 996,
+    "quantity": 1
+  }
+]
+
+### Send GET to view loan
+GET https://coollib.ryansu.uk/api/loan
+Authorization: Bearer {{auth_token}}
+
+### GET empty review
+GET https://coollib.ryansu.uk/api/reviews/996
+Authorization: Bearer {{auth_token}}
+
+### Send GET to Search Books 1
+GET https://coollib.ryansu.uk/api/books/search?year=2026
+Authorization: Bearer {{auth_token}}
+
+### Send GET to Search Books 2
+GET https://coollib.ryansu.uk/api/books/search?year=2025
+Authorization: Bearer {{auth_token}}
+
+### Send GET to Search Books 3
+GET https://coollib.ryansu.uk/api/books/search?year=2024
+Authorization: Bearer {{auth_token}}
+
+### Send GET to Search Books 4
+GET https://coollib.ryansu.uk/api/books/search?year=2023
+Authorization: Bearer {{auth_token}}
+
+### Send GET to Search Books 5
+GET https://coollib.ryansu.uk/api/books/search?year=2024
+Authorization: Bearer {{auth_token}}
+
+
+
+
