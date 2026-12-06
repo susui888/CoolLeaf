@@ -5,8 +5,8 @@
     "name": "adgtbvd",
     "namespace": "default",
     "uid": "32587969-4c31-4ce7-b144-58029915f13e",
-    "resourceVersion": "1796367867979020",
-    "generation": 107,
+    "resourceVersion": "1796542608126010",
+    "generation": 124,
     "creationTimestamp": "2026-11-27T07:02:31Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "511015831498752"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-04T07:04:27Z"
+      "grafana.app/updatedTimestamp": "2026-12-06T07:36:48Z"
     }
   },
   "spec": {
@@ -48,7 +48,7 @@
         "spec": {
           "id": 1,
           "title": "System Uptime",
-          "description": "",
+          "description": "Total application running time since the last startup.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -164,8 +164,8 @@
         "kind": "Panel",
         "spec": {
           "id": 10,
-          "title": "DB Pool",
-          "description": "",
+          "title": "Active DB Pool",
+          "description": "Number of database connections currently in use by the application.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -286,7 +286,7 @@
         "spec": {
           "id": 11,
           "title": "Disk Read",
-          "description": "isk read throughput for device sdd in KiB/s (1h rate window, /1024).",
+          "description": "Read throughput for device sdd in KiB/s (1h rate window, /1024).",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -741,12 +741,407 @@
           }
         }
       },
+      "panel-13": {
+        "kind": "Panel",
+        "spec": {
+          "id": 13,
+          "title": "System Resource Overview",
+          "description": "Monitors system resource utilization over time, including CPU usage, memory consumption, and disk utilization, with percentage-based metrics.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "avg(system_cpu_usage) * 100 + 10",
+                        "instant": false,
+                        "interval": "30m",
+                        "legendFormat": "CPU",
+                        "range": true
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100",
+                        "instant": false,
+                        "interval": "30m",
+                        "legendFormat": "Memory",
+                        "range": true
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "(1 - (node_filesystem_avail_bytes{device=\"/dev/sdd\",mountpoint=\"/etc/hosts\"} / node_filesystem_size_bytes{device=\"/dev/sdd\",mountpoint=\"/etc/hosts\"})) * 100 + 10",
+                        "instant": false,
+                        "interval": "30m",
+                        "legendFormat": "Disk",
+                        "range": true
+                      }
+                    },
+                    "refId": "C",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "timeseries",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "right",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 0,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 15,
+                    "gradientMode": "opacity",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "smooth",
+                    "lineWidth": 2,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "never",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "CPU"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "blue",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Memory"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#8b4513",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Disk"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "green",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-14": {
+        "kind": "Panel",
+        "spec": {
+          "id": 14,
+          "title": "System Threads",
+          "description": "Monitors JVM thread activity, including live threads, daemon threads, and peak thread count, to track application concurrency and thread usage.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "jvm_threads_live_threads",
+                        "interval": "10m",
+                        "legendFormat": "Live Threads",
+                        "range": true
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "jvm_threads_daemon_threads",
+                        "instant": false,
+                        "interval": "10m",
+                        "legendFormat": "Daemon Threads",
+                        "range": true
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg5jhw5r8jqbkc"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "jvm_threads_peak_threads",
+                        "instant": false,
+                        "interval": "10m",
+                        "legendFormat": "Peak Threads",
+                        "range": true
+                      }
+                    },
+                    "refId": "C",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "timeseries",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "right",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "decimals": 0,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 15,
+                    "gradientMode": "opacity",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "smooth",
+                    "lineWidth": 2,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "auto",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Peak Threads"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#8b4513",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
       "panel-2": {
         "kind": "Panel",
         "spec": {
           "id": 2,
           "title": "JVM Process CPU",
-          "description": "",
+          "description": "Percentage of CPU resources consumed by the JVM process.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -870,7 +1265,7 @@
         "spec": {
           "id": 3,
           "title": "JVM Memory Usage",
-          "description": "",
+          "description": "Amount of heap memory currently used by the JVM process.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -969,7 +1364,7 @@
         "spec": {
           "id": 4,
           "title": "Secured Requests",
-          "description": "",
+          "description": "Tracks the number of HTTP requests accessing secured endpoints, providing insights into authenticated application traffic.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1087,7 +1482,7 @@
           "id": 5,
           "title": "Inventory Utilization",
           "description": "",
-          "subtitle": "active loans / totol books",
+          "subtitle": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1353,7 +1748,7 @@
         "spec": {
           "id": 8,
           "title": "Books Inventory by Category",
-          "description": "",
+          "description": "Displays the total number of books in each category, providing an overview of library inventory distribution.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1484,7 +1879,7 @@
         "spec": {
           "id": 9,
           "title": "Borrowing Summary",
-          "description": "",
+          "description": "Provides an overview of library borrowing activity, including total loans, active loans, overdue loans, returned loans, and distinct borrowing users.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1671,7 +2066,7 @@
           {
             "kind": "RowsLayoutRow",
             "spec": {
-              "title": "Application Real-time Metrics",
+              "title": "Application Metrics",
               "collapse": false,
               "fillScreen": true,
               "layout": {
@@ -1744,6 +2139,78 @@
           {
             "kind": "RowsLayoutRow",
             "spec": {
+              "title": "System Metrics",
+              "collapse": false,
+              "layout": {
+                "kind": "AutoGridLayout",
+                "spec": {
+                  "maxColumnCount": 2,
+                  "columnWidthMode": "standard",
+                  "rowHeightMode": "short",
+                  "items": [
+                    {
+                      "kind": "AutoGridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-13"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "AutoGridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-14"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "kind": "RowsLayoutRow",
+            "spec": {
+              "title": "Business Scale",
+              "collapse": false,
+              "fillScreen": true,
+              "layout": {
+                "kind": "AutoGridLayout",
+                "spec": {
+                  "maxColumnCount": 2,
+                  "columnWidthMode": "standard",
+                  "rowHeightMode": "standard",
+                  "fillScreen": true,
+                  "items": [
+                    {
+                      "kind": "AutoGridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-8"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "AutoGridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-9"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "kind": "RowsLayoutRow",
+            "spec": {
               "title": "Behavioral Intelligence",
               "collapse": false,
               "hideHeader": false,
@@ -1780,43 +2247,6 @@
                         "element": {
                           "kind": "ElementReference",
                           "name": "panel-7"
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          {
-            "kind": "RowsLayoutRow",
-            "spec": {
-              "title": "System Scale",
-              "collapse": false,
-              "fillScreen": true,
-              "layout": {
-                "kind": "AutoGridLayout",
-                "spec": {
-                  "maxColumnCount": 2,
-                  "columnWidthMode": "standard",
-                  "rowHeightMode": "standard",
-                  "fillScreen": true,
-                  "items": [
-                    {
-                      "kind": "AutoGridLayoutItem",
-                      "spec": {
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "panel-8"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "AutoGridLayoutItem",
-                      "spec": {
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "panel-9"
                         }
                       }
                     }

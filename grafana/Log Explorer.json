@@ -5,8 +5,8 @@
     "name": "ad9jnj9",
     "namespace": "default",
     "uid": "672cb99c-11f2-4370-aa43-d39c0c0f9a5b",
-    "resourceVersion": "1796365400237989",
-    "generation": 94,
+    "resourceVersion": "1796543594509998",
+    "generation": 95,
     "creationTimestamp": "2026-12-01T01:33:38Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "1877805860372480"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-04T06:23:20Z"
+      "grafana.app/updatedTimestamp": "2026-12-06T07:53:14Z"
     }
   },
   "spec": {
@@ -134,7 +134,7 @@
         "spec": {
           "id": 10,
           "title": "👥 Unique Users",
-          "description": "",
+          "description": "Number of distinct users recorded within the selected time range.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -257,7 +257,7 @@
         "spec": {
           "id": 11,
           "title": "📥 Logs Rate",
-          "description": "",
+          "description": "Number of log entries generated per minute over time.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -361,7 +361,7 @@
         "spec": {
           "id": 12,
           "title": "Response Time Percentile",
-          "description": "",
+          "description": "Tracks HTTP response time at the 50th, 95th, and 99th percentiles (P50, P95, P99), providing insights into typical response times, overall performance, and slow requests.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -737,7 +737,7 @@
         "spec": {
           "id": 4,
           "title": "📜 Total Logs",
-          "description": "Total count of structured ECS log events matching the selected service, environment, and time range.",
+          "description": "Displays the total number of log entries collected within the selected time range, providing an overview of application logging activity.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1005,7 +1005,7 @@
         "spec": {
           "id": 6,
           "title": "⏱️ P95 Latency",
-          "description": "",
+          "description": "95th percentile HTTP response time across all application endpoints.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1096,7 +1096,7 @@
         "spec": {
           "id": 7,
           "title": "Top Endpoints",
-          "description": "",
+          "description": "Displays the top 5 API endpoints ranked by total HTTP request volume within the selected time range, helping identify the most frequently accessed endpoints.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1199,7 +1199,7 @@
         "spec": {
           "id": 8,
           "title": "🧵 Active Traces",
-          "description": "",
+          "description": "Counts unique trace IDs in Elasticsearch within the selected time range, providing an overview of distinct traced requests.",
           "links": [],
           "data": {
             "kind": "QueryGroup",

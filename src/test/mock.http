@@ -3,7 +3,7 @@ POST https://coollib.ryansu.uk/api/auth/login
 Content-Type: application/json
 
 {
-  "username": "{{user}}",
+  "username": {{user}},
   "password": "123456"
 }
 
@@ -58,18 +58,8 @@ Authorization: Bearer {{auth_token}}
 GET https://coollib.ryansu.uk/api/books/search?year=2025
 Authorization: Bearer {{auth_token}}
 
-### Send GET to Search Books 3
-GET https://coollib.ryansu.uk/api/books/search?year=2024
+### Send GET to BookDetail
+GET https://coollib.ryansu.uk/api/books/996
 Authorization: Bearer {{auth_token}}
-
-### Send GET to Search Books 4
-GET https://coollib.ryansu.uk/api/books/search?year=2023
-Authorization: Bearer {{auth_token}}
-
-### Send GET to Search Books 5
-GET https://coollib.ryansu.uk/api/books/search?year=2024
-Authorization: Bearer {{auth_token}}
-
-
 
 
