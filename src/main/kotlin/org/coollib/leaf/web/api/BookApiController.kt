@@ -2,12 +2,14 @@ package org.coollib.leaf.web.api
 
 import org.coollib.leaf.service.BookService
 import org.coollib.leaf.web.model.Book
+import org.slf4j.LoggerFactory
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.*
 
 @RestController
 @RequestMapping("/api/books")
 class BookApiController(private val bookService: BookService) {
+    private val log = LoggerFactory.getLogger(CartApiController::class.java)
 
     @GetMapping("/search")
     fun searchBooks(
@@ -42,4 +44,8 @@ class BookApiController(private val bookService: BookService) {
     @GetMapping("/isbn/{isbn}")
     fun getBookByIsbn(@PathVariable isbn: String) =
         bookService.getBookByIsbn(isbn)
+
+    @GetMapping("/logerror")
+    fun logError(@RequestParam msg: String) =
+        log.error(msg)
 }

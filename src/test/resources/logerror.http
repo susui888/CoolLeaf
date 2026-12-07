@@ -1,0 +1,14 @@
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=NullPointException
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Database connection timeout
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Failed to process request
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Unauthorized access
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Request validation failed
