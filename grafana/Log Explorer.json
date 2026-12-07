@@ -5,8 +5,8 @@
     "name": "ad9jnj9",
     "namespace": "default",
     "uid": "672cb99c-11f2-4370-aa43-d39c0c0f9a5b",
-    "resourceVersion": "1796543594509998",
-    "generation": 95,
+    "resourceVersion": "1796613426543013",
+    "generation": 100,
     "creationTimestamp": "2026-12-01T01:33:38Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "1877805860372480"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-06T07:53:14Z"
+      "grafana.app/updatedTimestamp": "2026-12-07T03:17:06Z"
     }
   },
   "spec": {
@@ -812,6 +812,8 @@
               },
               "fieldConfig": {
                 "defaults": {
+                  "unit": "short",
+                  "decimals": 1,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -877,7 +879,7 @@
                           }
                         ],
                         "preserveQuery": false,
-                        "query": "service.name.keyword:\"CoolLeaf\"AND log.level.keyword:\"WARN\"",
+                        "query": "service.name.keyword:\"CoolLeaf\"AND log.level.keyword:\"ERROR\"",
                         "queryType": "lucene",
                         "timeField": "@timestamp"
                       }
@@ -992,7 +994,13 @@
                   "color": {
                     "mode": "fixed",
                     "fixedColor": "#8b4513"
-                  }
+                  },
+                  "links": [
+                    {
+                      "title": "Error Analysis",
+                      "url": "https://grafana.ryansu.uk/public-dashboards/4bcbecae446b4e998e39191e680fc76c"
+                    }
+                  ]
                 },
                 "overrides": []
               }

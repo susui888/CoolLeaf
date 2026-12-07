@@ -35,7 +35,7 @@ run mock.http  (@user = "ryansu")
 run mock.http  (@user = "sage")
 
 ###
-run mock.http  (@user = "wokong")
+run mock.http  (@user = "wukong")
 
 ###
 run mock.http  (@user = "13916029881")

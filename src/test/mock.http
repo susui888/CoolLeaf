@@ -62,21 +62,3 @@ Authorization: Bearer {{auth_token}}
 ### Send GET to BookDetail
 GET https://coollib.ryansu.uk/api/books/996
 Authorization: Bearer {{auth_token}}
-
-### Create some errors
-GET https://coollib.ryansu.uk/api/loan
-
-### GET error review
-GET https://coollib.ryansu.uk/api/reviews/9966
-
-### Create login errors
-POST https://coollib.ryansu.uk/api/auth/login
-Content-Type: application/json
-
-  {
-    "username": "susui",
-    "password": "1234567"
-  }
-
-### Send GET to Search Books 1
-GET https://coollib.ryansu.uk/api/books/999999
