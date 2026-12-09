@@ -5,8 +5,8 @@
     "name": "ad9jnj9",
     "namespace": "default",
     "uid": "672cb99c-11f2-4370-aa43-d39c0c0f9a5b",
-    "resourceVersion": "1796613426543013",
-    "generation": 100,
+    "resourceVersion": "1796797685845010",
+    "generation": 112,
     "creationTimestamp": "2026-12-01T01:33:38Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "1877805860372480"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-07T03:17:06Z"
+      "grafana.app/updatedTimestamp": "2026-12-09T06:28:05Z"
     }
   },
   "spec": {
@@ -78,7 +78,7 @@
                           }
                         ],
                         "preserveQuery": false,
-                        "query": "",
+                        "query": "log.level.keyword:(\"WARN\" OR \"ERROR\" OR \"INFO\")",
                         "queryType": "lucene",
                         "timeField": "@timestamp"
                       }
@@ -106,20 +106,21 @@
                   "service.name",
                   "message"
                 ],
-                "enableInfiniteScrolling": false,
-                "enableLogDetails": true,
+                "enableInfiniteScrolling": true,
+                "enableLogDetails": false,
                 "fontSize": "small",
                 "prettifyLogMessage": true,
                 "showControls": true,
                 "showFieldSelector": true,
+                "showLabels": false,
                 "showLevel": true,
                 "showLogAttributes": true,
                 "showTime": true,
                 "sortOrder": "Descending",
-                "syntaxHighlighting": true,
+                "syntaxHighlighting": false,
                 "timestampResolution": "ms",
                 "unwrappedColumns": true,
-                "wrapLogMessage": false
+                "wrapLogMessage": true
               },
               "fieldConfig": {
                 "defaults": {},
@@ -360,8 +361,8 @@
         "kind": "Panel",
         "spec": {
           "id": 12,
-          "title": "Response Time Percentile",
-          "description": "Tracks HTTP response time at the 50th, 95th, and 99th percentiles (P50, P95, P99), providing insights into typical response times, overall performance, and slow requests.",
+          "title": "P95 Response Time",
+          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -379,55 +380,10 @@
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "histogram_quantile(0.50, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000",
-                        "interval": "15m",
-                        "legendFormat": "P50",
-                        "range": true
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "fg5jhw5r8jqbkc"
-                      },
-                      "spec": {
-                        "editorMode": "code",
                         "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000",
                         "instant": false,
                         "interval": "15m",
                         "legendFormat": "P95",
-                        "range": true
-                      }
-                    },
-                    "refId": "B",
-                    "hidden": false
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "fg5jhw5r8jqbkc"
-                      },
-                      "spec": {
-                        "editorMode": "code",
-                        "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000",
-                        "instant": false,
-                        "interval": "15m",
-                        "legendFormat": "P99",
                         "range": true
                       }
                     },
@@ -451,7 +407,7 @@
                   "displayMode": "list",
                   "enableFacetedFilter": false,
                   "placement": "right",
-                  "showLegend": true
+                  "showLegend": false
                 },
                 "tooltip": {
                   "hideZeros": false,
@@ -463,7 +419,7 @@
                 "defaults": {
                   "unit": "ms",
                   "thresholds": {
-                    "mode": "absolute",
+                    "mode": "percentage",
                     "steps": [
                       {
                         "value": 0,
@@ -513,56 +469,7 @@
                     }
                   }
                 },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "scope": "series",
-                      "options": "P50"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "fixedColor": "blue",
-                          "mode": "fixed"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "scope": "series",
-                      "options": "P95"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "fixedColor": "orange",
-                          "mode": "fixed"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "scope": "series",
-                      "options": "P99"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "fixedColor": "#8b4513",
-                          "mode": "fixed"
-                        }
-                      }
-                    ]
-                  }
-                ]
+                "overrides": []
               }
             }
           }
@@ -1091,7 +998,13 @@
                   "color": {
                     "mode": "fixed",
                     "fixedColor": "#8b4513"
-                  }
+                  },
+                  "links": [
+                    {
+                      "title": "Show Slow Request",
+                      "url": "https://grafana.ryansu.uk/public-dashboards/8c8bba6cdd944c2cb2cdc60148987d1c"
+                    }
+                  ]
                 },
                 "overrides": []
               }
@@ -1180,20 +1093,20 @@
                     "steps": [
                       {
                         "value": 0,
-                        "color": "green"
+                        "color": "#ba550e"
                       },
                       {
-                        "value": 60,
-                        "color": "orange"
+                        "value": 40,
+                        "color": "#8b4513"
                       },
                       {
                         "value": 80,
-                        "color": "#8b4513"
+                        "color": "#522c11"
                       }
                     ]
                   },
                   "color": {
-                    "mode": "continuous-GrYlRd"
+                    "mode": "thresholds"
                   }
                 },
                 "overrides": []

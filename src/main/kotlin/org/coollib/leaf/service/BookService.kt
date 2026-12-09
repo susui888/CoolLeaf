@@ -23,7 +23,7 @@ class BookService(private val bookRepository: BookRepository) {
         return bookRepository.findById(id)
             .map { it.toBookDetail() }
             .orElseThrow {
-                log.warn("Book not found for ID: [{}]", id)
+                //log.warn("Book not found for ID: [{}]", id)
                 NoSuchElementException("Book with id $id not found")
             }
     }

@@ -1,8 +1,18 @@
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=NullPointException
+
 ### 1
 run mock.http  (@user = "susui")
 
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Failed to process request
+
 ###
 run mock.http  (@user = "butter")
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Unauthorized access
 
 ###
 run mock.http  (@user = "cake")
@@ -10,8 +20,14 @@ run mock.http  (@user = "cake")
 ###
 run mock.http  (@user = "carl")
 
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Unauthorized access
+
 ###
 run mock.http  (@user = "chase")
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Failed to process request
 
 ###
 run mock.http  (@user = "grafana")
@@ -19,14 +35,25 @@ run mock.http  (@user = "grafana")
 ###
 run mock.http  (@user = "jenny")
 
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Database connection timeout
+
 ###
 run mock.http  (@user = "maya")
 
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Unauthorized access
+
 ###
 run mock.http  (@user = "play")
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Request validation failed
 
 ###
 run mock.http  (@user = "prom")
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Unauthorized access
 
 ###
 run mock.http  (@user = "ryansu")
@@ -40,17 +67,32 @@ run mock.http  (@user = "wukong")
 ###
 run mock.http  (@user = "13916029881")
 
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Unauthorized access
+
 ###
 run mock.http  (@user = "kaven")
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Unauthorized access
 
 ###
 run mock.http  (@user = "boys")
 
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Unauthorized access
+
 ###
 run mock.http  (@user = "gerg")
 
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Unauthorized access
+
 ###
 run mock.http  (@user = "ryan4")
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=NullPointException
 
 ###
 run mock.http  (@user = "flower")
@@ -58,5 +100,11 @@ run mock.http  (@user = "flower")
 ###
 run mock.http  (@user = "glad")
 
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=Unauthorized access
+
 ###
 run mock.http  (@user = "jeep")
+
+### Create Errors
+GET https://coollib.ryansu.uk/api/books/logerror?msg=NullPointException

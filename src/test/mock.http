@@ -62,3 +62,17 @@ Authorization: Bearer {{auth_token}}
 ### Send GET to BookDetail
 GET https://coollib.ryansu.uk/api/books/996
 Authorization: Bearer {{auth_token}}
+
+
+### Create Warn Info
+POST https://coollib.ryansu.uk/api/auth/login
+Content-Type: application/json
+
+{
+  "username": {{user}},
+  "password": "1234567"
+}
+
+### Create Warn Info
+GET https://coollib.ryansu.uk/api/books/9999
+Authorization: Bearer {{auth_token}}
