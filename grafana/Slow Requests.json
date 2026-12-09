@@ -5,8 +5,8 @@
     "name": "adwv4r2",
     "namespace": "default",
     "uid": "42d33cc9-aede-4509-af32-6dbe70b5b77c",
-    "resourceVersion": "1796797504009987",
-    "generation": 32,
+    "resourceVersion": "1796825463898001",
+    "generation": 48,
     "creationTimestamp": "2026-12-09T02:06:14Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "281511850110976"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-09T06:25:04Z"
+      "grafana.app/updatedTimestamp": "2026-12-09T14:11:03Z"
     }
   },
   "spec": {
@@ -652,7 +652,7 @@
         "kind": "Panel",
         "spec": {
           "id": 8,
-          "title": "",
+          "title": "HTTP Method & URI",
           "description": "",
           "links": [],
           "data": {
@@ -742,8 +742,17 @@
                         "Value #D": "P90",
                         "Value #E": "P99",
                         "method": "Method",
-                        "uri": "Uri"
+                        "uri": "URI"
                       }
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "limit",
+                  "spec": {
+                    "options": {
+                      "limitField": "5"
                     }
                   }
                 }
@@ -764,7 +773,7 @@
                 "sortBy": [
                   {
                     "desc": false,
-                    "displayName": "P95 Latency"
+                    "displayName": "Uri"
                   }
                 ],
                 "zebraStriping": false
@@ -853,6 +862,301 @@
                       {
                         "id": "custom.align",
                         "value": "center"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-9": {
+        "kind": "Panel",
+        "spec": {
+          "id": 9,
+          "title": "Slow Requests (Top 5)",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "elasticsearch",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "bg5wylrydp2wwd"
+                      },
+                      "spec": {
+                        "alias": "",
+                        "bucketAggs": [
+                          {
+                            "field": "trace_id.keyword",
+                            "id": "2",
+                            "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
+                              "orderBy": "1",
+                              "size": "10"
+                            },
+                            "type": "terms"
+                          },
+                          {
+                            "field": "http.method.keyword",
+                            "id": "3",
+                            "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
+                              "orderBy": "_term",
+                              "size": "10"
+                            },
+                            "type": "terms"
+                          },
+                          {
+                            "field": "http.status_code.keyword",
+                            "id": "4",
+                            "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
+                              "orderBy": "_term",
+                              "size": "10"
+                            },
+                            "type": "terms"
+                          },
+                          {
+                            "field": "url.path.keyword",
+                            "id": "5",
+                            "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
+                              "orderBy": "_term",
+                              "size": "10"
+                            },
+                            "type": "terms"
+                          },
+                          {
+                            "field": "@timestamp",
+                            "id": "6",
+                            "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
+                              "orderBy": "_term",
+                              "size": "10"
+                            },
+                            "type": "terms"
+                          }
+                        ],
+                        "editorType": "builder",
+                        "metrics": [
+                          {
+                            "field": "duration_ms",
+                            "id": "1",
+                            "type": "max"
+                          }
+                        ],
+                        "preserveQuery": false,
+                        "query": "log.logger: \"SLOW_REQUEST_LOG\"",
+                        "queryType": "lucene",
+                        "timeField": "@timestamp"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "sortBy",
+                  "spec": {
+                    "options": {
+                      "fields": {},
+                      "sort": [
+                        {
+                          "desc": true,
+                          "field": "Max"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "limit",
+                  "spec": {
+                    "options": {
+                      "limitField": "5"
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "organize",
+                  "spec": {
+                    "options": {
+                      "excludeByName": {},
+                      "includeByName": {},
+                      "indexByName": {
+                        "@timestamp": 0,
+                        "Max": 3,
+                        "http.method.keyword": 1,
+                        "http.status_code.keyword": 4,
+                        "trace_id.keyword": 5,
+                        "url.path.keyword": 2
+                      },
+                      "renameByName": {
+                        "@timestamp": "Time",
+                        "Max": "Latency",
+                        "http.method.keyword": "Method",
+                        "http.status_code.keyword": "Status",
+                        "trace_id.keyword": "Trace ID",
+                        "url.path.keyword": "URI"
+                      }
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "frameIndex": 1,
+                "showHeader": true,
+                "sortBy": [
+                  {
+                    "desc": true,
+                    "displayName": "Latency"
+                  }
+                ],
+                "zebraStriping": false
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "color-text"
+                    },
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "@timestamp"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "dateTimeAsIsoNoDateIfToday"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Latency"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "ms"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Time"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.align",
+                        "value": "left"
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 102
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Status"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "pill"
+                        }
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 66
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "Method"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.width",
+                        "value": 79
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "URI"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.width",
+                        "value": 319
                       }
                     ]
                   }
@@ -966,9 +1270,9 @@
               "layout": {
                 "kind": "AutoGridLayout",
                 "spec": {
-                  "maxColumnCount": 1,
-                  "columnWidthMode": "wide",
-                  "rowHeightMode": "tall",
+                  "maxColumnCount": 2,
+                  "columnWidthMode": "standard",
+                  "rowHeightMode": "standard",
                   "items": [
                     {
                       "kind": "AutoGridLayoutItem",
@@ -976,6 +1280,15 @@
                         "element": {
                           "kind": "ElementReference",
                           "name": "panel-8"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "AutoGridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-9"
                         }
                       }
                     }
@@ -1012,7 +1325,36 @@
       "fiscalYearStartMonth": 0
     },
     "title": "Slow Requests",
-    "variables": [],
+    "variables": [
+      {
+        "kind": "AdhocVariable",
+        "group": "elasticsearch",
+        "datasource": {
+          "name": "bg5wylrydp2wwd"
+        },
+        "spec": {
+          "name": "Filters",
+          "baseFilters": [],
+          "filters": [
+            {
+              "key": "agent.ephemeral_id",
+              "operator": "=",
+              "value": "dd0943f6-2067-40c0-b2c8-1f2bbd78be75"
+            },
+            {
+              "key": "@timestamp",
+              "operator": "!=",
+              "value": "1796820459411"
+            }
+          ],
+          "defaultKeys": [],
+          "hide": "dontHide",
+          "skipUrlSync": false,
+          "allowCustomValue": true,
+          "enableGroupBy": false
+        }
+      }
+    ],
     "preferences": {
       "layout": {
         "kind": "AutoGridLayout",
