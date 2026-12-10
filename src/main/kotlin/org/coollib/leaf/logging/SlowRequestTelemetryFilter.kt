@@ -21,7 +21,7 @@ class SlowRequestMdcFilter : OncePerRequestFilter() {
         private const val MDC_DURATION_MS_KEY = "duration_ms"
         private const val MDC_STATUS_CODE_KEY = "http.status_code"
 
-        private val slowRequestLogger = LoggerFactory.getLogger("SLOW_REQUEST_LOG")
+        private val slowRequestLogger = LoggerFactory.getLogger(SlowRequestMdcFilter::class.java)
     }
 
     override fun doFilterInternal(
@@ -53,7 +53,7 @@ class SlowRequestMdcFilter : OncePerRequestFilter() {
                 putIfPresent(MDC_DURATION_MS_KEY, durationMs)
                 putIfPresent(MDC_STATUS_CODE_KEY, response.status)
 
-                slowRequestLogger.info("slow_request")
+                slowRequestLogger.debug("slow_request")
             } finally {
                 for (i in addedKeys.lastIndex downTo 0) {
                     MDC.remove(addedKeys[i])
