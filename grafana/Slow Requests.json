@@ -5,8 +5,8 @@
     "name": "adwv4r2",
     "namespace": "default",
     "uid": "42d33cc9-aede-4509-af32-6dbe70b5b77c",
-    "resourceVersion": "1796825463898001",
-    "generation": 48,
+    "resourceVersion": "1796887135063997",
+    "generation": 66,
     "creationTimestamp": "2026-12-09T02:06:14Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "281511850110976"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-09T14:11:03Z"
+      "grafana.app/updatedTimestamp": "2026-12-10T07:18:55Z"
     }
   },
   "spec": {
@@ -47,7 +47,7 @@
         "kind": "Panel",
         "spec": {
           "id": 1,
-          "title": "P50 Lantency",
+          "title": "P50 Latency",
           "description": "",
           "links": [],
           "data": {
@@ -67,7 +67,7 @@
                       "spec": {
                         "editorMode": "code",
                         "exemplar": false,
-                        "expr": "histogram_quantile(0.50, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000",
+                        "expr": "round(\n  histogram_quantile(0.50, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000,\n  0.1\n)",
                         "instant": false,
                         "interval": "15m",
                         "legendFormat": "__auto",
@@ -108,22 +108,19 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "ms",
+                  "decimals": 0,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
                         "value": 0,
                         "color": "green"
-                      },
-                      {
-                        "value": 80,
-                        "color": "red"
                       }
                     ]
                   },
                   "color": {
-                    "mode": "thresholds",
-                    "fixedColor": "#ad46ff"
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
                   }
                 },
                 "overrides": []
@@ -155,7 +152,7 @@
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000",
+                        "expr": "round(\n  histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000,\n  0.1\n)",
                         "interval": "15m",
                         "legendFormat": "__auto",
                         "range": true
@@ -195,6 +192,7 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "ms",
+                  "decimals": 0,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -205,7 +203,8 @@
                     ]
                   },
                   "color": {
-                    "mode": "thresholds"
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
                   }
                 },
                 "overrides": []
@@ -237,7 +236,7 @@
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000",
+                        "expr": "round(\n  histogram_quantile(0.99, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"CoolLeaf\"}[$__rate_interval]))) * 1000,\n  0.1\n)",
                         "interval": "15m",
                         "legendFormat": "__auto",
                         "range": true
@@ -277,6 +276,7 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "ms",
+                  "decimals": 0,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -287,7 +287,8 @@
                     ]
                   },
                   "color": {
-                    "mode": "thresholds"
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
                   }
                 },
                 "overrides": []
@@ -368,15 +369,12 @@
                       {
                         "value": 0,
                         "color": "green"
-                      },
-                      {
-                        "value": 80,
-                        "color": "red"
                       }
                     ]
                   },
                   "color": {
-                    "mode": "thresholds"
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
                   }
                 },
                 "overrides": []
@@ -497,10 +495,6 @@
                       {
                         "value": 0,
                         "color": "green"
-                      },
-                      {
-                        "value": 80,
-                        "color": "red"
                       }
                     ]
                   },
@@ -516,8 +510,8 @@
                     "barAlignment": 0,
                     "barWidthFactor": 0.6,
                     "drawStyle": "line",
-                    "fillOpacity": 15,
-                    "gradientMode": "hue",
+                    "fillOpacity": 22,
+                    "gradientMode": "opacity",
                     "hideFrom": {
                       "legend": false,
                       "tooltip": false,
@@ -530,7 +524,7 @@
                     "scaleDistribution": {
                       "type": "linear"
                     },
-                    "showPoints": "auto",
+                    "showPoints": "never",
                     "showValues": false,
                     "spanNulls": false,
                     "stacking": {
@@ -542,7 +536,24 @@
                     }
                   }
                 },
-                "overrides": []
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "scope": "series",
+                      "options": "P99"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#8b4513",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             }
           }
@@ -595,7 +606,7 @@
             "version": "13.3.2",
             "spec": {
               "options": {
-                "displayMode": "gradient",
+                "displayMode": "lcd",
                 "legend": {
                   "calcs": [],
                   "displayMode": "list",
@@ -631,15 +642,12 @@
                       {
                         "value": 0,
                         "color": "green"
-                      },
-                      {
-                        "value": 80,
-                        "color": "red"
                       }
                     ]
                   },
                   "color": {
-                    "mode": "continuous-BlPu"
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
                   }
                 },
                 "overrides": []
@@ -799,10 +807,6 @@
                       {
                         "value": 0,
                         "color": "green"
-                      },
-                      {
-                        "value": 300,
-                        "color": "#8b4513"
                       }
                     ]
                   },
@@ -812,7 +816,7 @@
                   "custom": {
                     "align": "auto",
                     "cellOptions": {
-                      "type": "color-text"
+                      "type": "auto"
                     },
                     "footer": {
                       "reducers": []
@@ -849,13 +853,6 @@
                         }
                       },
                       {
-                        "id": "color",
-                        "value": {
-                          "fixedColor": "#8b4513",
-                          "mode": "fixed"
-                        }
-                      },
-                      {
                         "id": "custom.width",
                         "value": 100
                       },
@@ -875,7 +872,7 @@
         "kind": "Panel",
         "spec": {
           "id": 9,
-          "title": "Slow Requests (Top 5)",
+          "title": "Slow Requests",
           "description": "",
           "links": [],
           "data": {
@@ -960,7 +957,7 @@
                           }
                         ],
                         "preserveQuery": false,
-                        "query": "log.logger: \"SLOW_REQUEST_LOG\"",
+                        "query": "log.logger: \"org.coollib.leaf.logging.SlowRequestMdcFilter\"",
                         "queryType": "lucene",
                         "timeField": "@timestamp"
                       }
@@ -973,6 +970,27 @@
               "transformations": [
                 {
                   "kind": "Transformation",
+                  "group": "filterByValue",
+                  "spec": {
+                    "options": {
+                      "filters": [
+                        {
+                          "config": {
+                            "id": "substring",
+                            "options": {
+                              "value": "actuator"
+                            }
+                          },
+                          "fieldName": "url.path.keyword"
+                        }
+                      ],
+                      "match": "any",
+                      "type": "exclude"
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
                   "group": "sortBy",
                   "spec": {
                     "options": {
@@ -983,15 +1001,6 @@
                           "field": "Max"
                         }
                       ]
-                    }
-                  }
-                },
-                {
-                  "kind": "Transformation",
-                  "group": "limit",
-                  "spec": {
-                    "options": {
-                      "limitField": "5"
                     }
                   }
                 },
@@ -1018,6 +1027,15 @@
                         "trace_id.keyword": "Trace ID",
                         "url.path.keyword": "URI"
                       }
+                    }
+                  }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "limit",
+                  "spec": {
+                    "options": {
+                      "limitField": "6"
                     }
                   }
                 }
@@ -1050,10 +1068,6 @@
                       {
                         "value": 0,
                         "color": "green"
-                      },
-                      {
-                        "value": 80,
-                        "color": "red"
                       }
                     ]
                   },
@@ -1063,7 +1077,7 @@
                   "custom": {
                     "align": "auto",
                     "cellOptions": {
-                      "type": "color-text"
+                      "type": "auto"
                     },
                     "footer": {
                       "reducers": []
@@ -1095,6 +1109,10 @@
                       {
                         "id": "unit",
                         "value": "ms"
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 88
                       }
                     ]
                   },
@@ -1131,6 +1149,13 @@
                       {
                         "id": "custom.width",
                         "value": 66
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#8b4513",
+                          "mode": "fixed"
+                        }
                       }
                     ]
                   },
@@ -1143,7 +1168,13 @@
                     "properties": [
                       {
                         "id": "custom.width",
-                        "value": 79
+                        "value": 67
+                      },
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "pill"
+                        }
                       }
                     ]
                   },
@@ -1156,7 +1187,7 @@
                     "properties": [
                       {
                         "id": "custom.width",
-                        "value": 319
+                        "value": 243
                       }
                     ]
                   }
@@ -1306,7 +1337,7 @@
     "tags": [],
     "timeSettings": {
       "timezone": "browser",
-      "from": "now-24h",
+      "from": "now-12h",
       "to": "now",
       "autoRefresh": "",
       "autoRefreshIntervals": [
@@ -1335,18 +1366,7 @@
         "spec": {
           "name": "Filters",
           "baseFilters": [],
-          "filters": [
-            {
-              "key": "agent.ephemeral_id",
-              "operator": "=",
-              "value": "dd0943f6-2067-40c0-b2c8-1f2bbd78be75"
-            },
-            {
-              "key": "@timestamp",
-              "operator": "!=",
-              "value": "1796820459411"
-            }
-          ],
+          "filters": [],
           "defaultKeys": [],
           "hide": "dontHide",
           "skipUrlSync": false,
