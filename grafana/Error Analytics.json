@@ -5,8 +5,8 @@
     "name": "ad7dcth",
     "namespace": "default",
     "uid": "79c4a462-7b09-4d02-a884-d555ec1ad32d",
-    "resourceVersion": "1796626449500982",
-    "generation": 32,
+    "resourceVersion": "1796960779960017",
+    "generation": 44,
     "creationTimestamp": "2026-12-07T01:13:31Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "4047122511347712"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-07T06:54:09Z"
+      "grafana.app/updatedTimestamp": "2026-12-11T03:46:19Z"
     }
   },
   "spec": {
@@ -265,32 +265,33 @@
           },
           "vizConfig": {
             "kind": "VizConfig",
-            "group": "barchart",
+            "group": "bargauge",
             "version": "13.3.2",
             "spec": {
               "options": {
-                "barRadius": 0,
-                "barWidth": 0.66,
-                "fullHighlight": false,
-                "groupWidth": 0.7,
+                "displayMode": "lcd",
                 "legend": {
                   "calcs": [],
                   "displayMode": "list",
-                  "overflow": "wrap",
                   "placement": "bottom",
-                  "showLegend": true
+                  "showLegend": false
                 },
+                "maxVizHeight": 300,
+                "minVizHeight": 19,
+                "minVizWidth": 8,
+                "namePlacement": "auto",
                 "orientation": "horizontal",
-                "showValue": "auto",
-                "stacking": "none",
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "single",
-                  "sort": "none"
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": true
                 },
-                "xField": "message.keyword",
-                "xTickLabelRotation": 0,
-                "xTickLabelSpacing": 0
+                "showUnfilled": true,
+                "sizing": "auto",
+                "textMode": "auto",
+                "valueMode": "color"
               },
               "fieldConfig": {
                 "defaults": {
@@ -311,27 +312,6 @@
                   "color": {
                     "mode": "fixed",
                     "fixedColor": "#8b4513"
-                  },
-                  "custom": {
-                    "axisBorderShow": false,
-                    "axisCenteredZero": false,
-                    "axisColorMode": "text",
-                    "axisLabel": "",
-                    "axisPlacement": "auto",
-                    "fillOpacity": 80,
-                    "gradientMode": "none",
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    },
-                    "lineWidth": 1,
-                    "scaleDistribution": {
-                      "type": "linear"
-                    },
-                    "thresholdsStyle": {
-                      "mode": "off"
-                    }
                   }
                 },
                 "overrides": []
@@ -576,7 +556,7 @@
                             "field": "@timestamp",
                             "id": "2",
                             "settings": {
-                              "interval": "10m"
+                              "interval": "20m"
                             },
                             "type": "date_histogram"
                           }
@@ -615,7 +595,7 @@
                             "field": "@timestamp",
                             "id": "2",
                             "settings": {
-                              "interval": "10m"
+                              "interval": "20m"
                             },
                             "type": "date_histogram"
                           }
@@ -654,7 +634,7 @@
                             "field": "@timestamp",
                             "id": "2",
                             "settings": {
-                              "interval": "10m"
+                              "interval": "20m"
                             },
                             "type": "date_histogram"
                           }
@@ -693,7 +673,7 @@
                             "field": "@timestamp",
                             "id": "2",
                             "settings": {
-                              "interval": "10m"
+                              "interval": "20m"
                             },
                             "type": "date_histogram"
                           }
@@ -1072,6 +1052,9 @@
                         "agent.type": true,
                         "agent.version": true,
                         "ecs.version": true,
+                        "error.message": true,
+                        "error.stack_trace": true,
+                        "error.type": true,
                         "highlight": true,
                         "host.name": true,
                         "id": true,
@@ -1138,6 +1121,21 @@
                       }
                     }
                   }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "sortBy",
+                  "spec": {
+                    "options": {
+                      "fields": {},
+                      "sort": [
+                        {
+                          "desc": true,
+                          "field": "Time"
+                        }
+                      ]
+                    }
+                  }
                 }
               ],
               "queryOptions": {}
@@ -1155,7 +1153,7 @@
                 "sortBy": [
                   {
                     "desc": false,
-                    "displayName": "Time"
+                    "displayName": "Message"
                   }
                 ],
                 "zebraStriping": false
@@ -1250,7 +1248,7 @@
             "kind": "RowsLayoutRow",
             "spec": {
               "title": "New row",
-              "collapse": false,
+              "collapse": true,
               "hideHeader": true,
               "layout": {
                 "kind": "AutoGridLayout",
@@ -1368,20 +1366,7 @@
         ]
       }
     },
-    "links": [
-      {
-        "title": "Log Explorer",
-        "type": "link",
-        "icon": "dashboard",
-        "tooltip": "",
-        "url": "https://grafana.ryansu.uk/public-dashboards/d19edb98eb44403cb7ec5e6a89b87281",
-        "tags": [],
-        "asDropdown": false,
-        "targetBlank": false,
-        "includeVars": false,
-        "keepTime": false
-      }
-    ],
+    "links": [],
     "liveNow": false,
     "preload": false,
     "tags": [],

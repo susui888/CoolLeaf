@@ -5,8 +5,8 @@
     "name": "ad9jnj9",
     "namespace": "default",
     "uid": "672cb99c-11f2-4370-aa43-d39c0c0f9a5b",
-    "resourceVersion": "1796797685845010",
-    "generation": 112,
+    "resourceVersion": "1796957802900003",
+    "generation": 116,
     "creationTimestamp": "2026-12-01T01:33:38Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "1877805860372480"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-09T06:28:05Z"
+      "grafana.app/updatedTimestamp": "2026-12-11T02:56:42Z"
     }
   },
   "spec": {
@@ -47,7 +47,7 @@
         "kind": "Panel",
         "spec": {
           "id": 1,
-          "title": "Pipeline Diagnostic Audit Log",
+          "title": "🔍 Pipeline Diagnostic Audit Log",
           "description": "",
           "links": [],
           "data": {
@@ -361,7 +361,7 @@
         "kind": "Panel",
         "spec": {
           "id": 12,
-          "title": "P95 Response Time",
+          "title": "🟡 P95 Response Time",
           "description": "",
           "links": [],
           "data": {
@@ -479,7 +479,7 @@
         "kind": "Panel",
         "spec": {
           "id": 2,
-          "title": "Log Volume by Level",
+          "title": "📜 Log Volume by Level",
           "description": "Log event count over time grouped by severity level (DEBUG, INFO, WARN, ERROR) for CoolLeaf.",
           "links": [],
           "data": {
@@ -904,6 +904,7 @@
                   },
                   "links": [
                     {
+                      "targetBlank": false,
                       "title": "Error Analysis",
                       "url": "https://grafana.ryansu.uk/public-dashboards/4bcbecae446b4e998e39191e680fc76c"
                     }
@@ -941,7 +942,7 @@
                         "exemplar": false,
                         "expr": "1000 *\nhistogram_quantile(\n  0.95,\n  sum by (le) (\n    rate(http_server_requests_seconds_bucket{\n      job=\"CoolLeaf\"\n    }[$__rate_interval])\n  )\n)",
                         "instant": true,
-                        "interval": "1m",
+                        "interval": "5m",
                         "legendFormat": "__auto",
                         "range": false
                       }
@@ -1016,7 +1017,7 @@
         "kind": "Panel",
         "spec": {
           "id": 7,
-          "title": "Top Endpoints",
+          "title": "🏆 Top Endpoints",
           "description": "Displays the top 5 API endpoints ranked by total HTTP request volume within the selected time range, helping identify the most frequently accessed endpoints.",
           "links": [],
           "data": {

@@ -5,8 +5,8 @@
     "name": "adwv4r2",
     "namespace": "default",
     "uid": "42d33cc9-aede-4509-af32-6dbe70b5b77c",
-    "resourceVersion": "1796887135063997",
-    "generation": 66,
+    "resourceVersion": "1796956566408017",
+    "generation": 70,
     "creationTimestamp": "2026-12-09T02:06:14Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "281511850110976"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-10T07:18:55Z"
+      "grafana.app/updatedTimestamp": "2026-12-11T02:36:06Z"
     }
   },
   "spec": {
@@ -47,7 +47,7 @@
         "kind": "Panel",
         "spec": {
           "id": 1,
-          "title": "P50 Latency",
+          "title": "🟢 P50 Latency",
           "description": "",
           "links": [],
           "data": {
@@ -133,7 +133,7 @@
         "kind": "Panel",
         "spec": {
           "id": 2,
-          "title": "P95 Latency",
+          "title": "🟡 P95 Latency",
           "description": "",
           "links": [],
           "data": {
@@ -217,7 +217,7 @@
         "kind": "Panel",
         "spec": {
           "id": 3,
-          "title": "P99 Latency",
+          "title": "🔴 P99 Latency",
           "description": "",
           "links": [],
           "data": {
@@ -301,7 +301,7 @@
         "kind": "Panel",
         "spec": {
           "id": 4,
-          "title": "Request Count",
+          "title": "🔢 Request Count",
           "description": "",
           "links": [],
           "data": {
@@ -387,7 +387,7 @@
         "kind": "Panel",
         "spec": {
           "id": 6,
-          "title": "Latency Trend",
+          "title": "📈 Latency Trend",
           "description": "Tracks HTTP response time at the 50th, 95th, and 99th percentiles (P50, P95, P99), providing insights into typical response times, overall performance, and slow requests.",
           "links": [],
           "data": {
@@ -563,7 +563,7 @@
         "kind": "Panel",
         "spec": {
           "id": 7,
-          "title": "Slowest Endpoints",
+          "title": "🏆 Slowest Endpoints",
           "description": "",
           "links": [],
           "data": {
@@ -583,10 +583,10 @@
                       "spec": {
                         "editorMode": "code",
                         "exemplar": false,
-                        "expr": "topk(5, \n  sum by (uri) (rate(http_server_requests_seconds_sum{uri=~\"/api/.*\"}[$__range])) \n  / \n  sum by (uri) (rate(http_server_requests_seconds_count{uri=~\"/api/.*\"}[$__range])) > 0\n) * 1000",
+                        "expr": "topk(5, \n  sum by (uri) (rate(http_server_requests_seconds_sum{uri=~\"/api/.*\",uri!~\"/api/stats/.*\"}[$__range])) \n  / \n  sum by (uri) (rate(http_server_requests_seconds_count{uri=~\"/api/.*\",uri!~\"/api/stats/.*\"}[$__range])) > 0\n) * 1000",
                         "format": "time_series",
                         "instant": false,
-                        "interval": "",
+                        "interval": "5m",
                         "legendFormat": "__auto",
                         "range": true
                       }
@@ -660,7 +660,7 @@
         "kind": "Panel",
         "spec": {
           "id": 8,
-          "title": "HTTP Method & URI",
+          "title": "🔗 HTTP Method & URI",
           "description": "",
           "links": [],
           "data": {
@@ -859,6 +859,13 @@
                       {
                         "id": "custom.align",
                         "value": "center"
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "blue",
+                          "mode": "shades"
+                        }
                       }
                     ]
                   }
@@ -872,7 +879,7 @@
         "kind": "Panel",
         "spec": {
           "id": 9,
-          "title": "Slow Requests",
+          "title": "🐢 Slow Requests",
           "description": "",
           "links": [],
           "data": {
