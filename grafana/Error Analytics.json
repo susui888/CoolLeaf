@@ -5,8 +5,8 @@
     "name": "ad7dcth",
     "namespace": "default",
     "uid": "79c4a462-7b09-4d02-a884-d555ec1ad32d",
-    "resourceVersion": "1796960779960017",
-    "generation": 44,
+    "resourceVersion": "1796960909451006",
+    "generation": 45,
     "creationTimestamp": "2026-12-07T01:13:31Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "4047122511347712"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-11T03:46:19Z"
+      "grafana.app/updatedTimestamp": "2026-12-11T03:48:29Z"
     }
   },
   "spec": {
@@ -1391,7 +1391,25 @@
       "fiscalYearStartMonth": 0
     },
     "title": "Error Analysis",
-    "variables": [],
+    "variables": [
+      {
+        "kind": "AdhocVariable",
+        "group": "elasticsearch",
+        "datasource": {
+          "name": "bg5wylrydp2wwd"
+        },
+        "spec": {
+          "name": "Filters",
+          "baseFilters": [],
+          "filters": [],
+          "defaultKeys": [],
+          "hide": "dontHide",
+          "skipUrlSync": false,
+          "allowCustomValue": true,
+          "enableGroupBy": false
+        }
+      }
+    ],
     "preferences": {
       "layout": {
         "kind": "AutoGridLayout",

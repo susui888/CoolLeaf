@@ -5,8 +5,8 @@
     "name": "ad9jnj9",
     "namespace": "default",
     "uid": "672cb99c-11f2-4370-aa43-d39c0c0f9a5b",
-    "resourceVersion": "1796957802900003",
-    "generation": 116,
+    "resourceVersion": "1797046867856016",
+    "generation": 119,
     "creationTimestamp": "2026-12-01T01:33:38Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "1877805860372480"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-11T02:56:42Z"
+      "grafana.app/updatedTimestamp": "2026-12-12T03:41:07Z"
     }
   },
   "spec": {
@@ -361,7 +361,7 @@
         "kind": "Panel",
         "spec": {
           "id": 12,
-          "title": "🟡 P95 Response Time",
+          "title": "🟡 P95 Response Time (ms)",
           "description": "",
           "links": [],
           "data": {
@@ -432,7 +432,8 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic"
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
                   },
                   "custom": {
                     "axisBorderShow": true,
@@ -587,7 +588,7 @@
                     "barAlignment": 0,
                     "barWidthFactor": 0.6,
                     "drawStyle": "line",
-                    "fillOpacity": 25,
+                    "fillOpacity": 50,
                     "gradientMode": "opacity",
                     "hideFrom": {
                       "legend": false,
@@ -1017,8 +1018,8 @@
         "kind": "Panel",
         "spec": {
           "id": 7,
-          "title": "🏆 Top Endpoints",
-          "description": "Displays the top 5 API endpoints ranked by total HTTP request volume within the selected time range, helping identify the most frequently accessed endpoints.",
+          "title": "🏆 Top 5 API Endpoints by Request Volume",
+          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1095,19 +1096,12 @@
                       {
                         "value": 0,
                         "color": "#ba550e"
-                      },
-                      {
-                        "value": 40,
-                        "color": "#8b4513"
-                      },
-                      {
-                        "value": 80,
-                        "color": "#522c11"
                       }
                     ]
                   },
                   "color": {
-                    "mode": "thresholds"
+                    "mode": "fixed",
+                    "fixedColor": "#8b4513"
                   }
                 },
                 "overrides": []

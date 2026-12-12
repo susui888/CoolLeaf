@@ -5,8 +5,8 @@
     "name": "adwv4r2",
     "namespace": "default",
     "uid": "42d33cc9-aede-4509-af32-6dbe70b5b77c",
-    "resourceVersion": "1796956566408017",
-    "generation": 70,
+    "resourceVersion": "1796959985678990",
+    "generation": 72,
     "creationTimestamp": "2026-12-09T02:06:14Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "281511850110976"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:dg5jhq0osjy80d",
       "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
       "grafana.app/updatedBy": "user:dg5jhq0osjy80d",
-      "grafana.app/updatedTimestamp": "2026-12-11T02:36:06Z"
+      "grafana.app/updatedTimestamp": "2026-12-11T03:33:05Z"
     }
   },
   "spec": {
@@ -585,10 +585,10 @@
                         "exemplar": false,
                         "expr": "topk(5, \n  sum by (uri) (rate(http_server_requests_seconds_sum{uri=~\"/api/.*\",uri!~\"/api/stats/.*\"}[$__range])) \n  / \n  sum by (uri) (rate(http_server_requests_seconds_count{uri=~\"/api/.*\",uri!~\"/api/stats/.*\"}[$__range])) > 0\n) * 1000",
                         "format": "time_series",
-                        "instant": false,
+                        "instant": true,
                         "interval": "5m",
                         "legendFormat": "__auto",
-                        "range": true
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -636,6 +636,7 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "ms",
+                  "decimals": 0,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
